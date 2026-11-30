@@ -113,31 +113,32 @@
       "availableFromYear": 1996,
       "setupGuide": {
         "title": "Running Hollywood High on Windows 11",
-        "intro": "Hollywood High is a 1996 CD-ROM for Windows 3.1/95. Windows 11 is 64-bit and cannot run 16-bit Windows programs on its own, so the installer refuses to start. Two workarounds:",
+        "intro": "Hollywood High is a 1996 CD-ROM for Windows 3.1/95. Windows 11 is 64-bit and cannot run 16-bit Windows programs on its own, and it has no real 256-color mode, which the game requires. Two workarounds:",
         "methods": [
           {
             "heading": "Quick try: otvdm (winevdm)",
-            "note": "About five minutes. Free and open source.",
+            "note": "About ten minutes. The game runs, but its colors come out wrong.",
             "steps": [
               "Download the CD image (.iso) from the Hollywood High page at the Internet Archive.",
               "Double-click the .iso file. Windows 11 opens it as a virtual CD drive.",
               "Download the stable release of otvdm (also called winevdm) from GitHub and unzip it.",
-              "Recommended: in the otvdm folder, right-click \"install (no console).inf\" (or install.inf) and choose Install. Windows then opens every 16-bit program with otvdm automatically.",
-              "Run SETUP.EXE from the virtual CD (or drag it onto otvdmw.exe if you skipped the previous step). Install to a plain folder such as C:\\Games\\HollywoodHigh rather than Program Files.",
-              "Start the game with HH16.exe in the install folder, double-clicking it or dragging it onto otvdmw.exe."
+              "Drag SETUP.EXE from the virtual CD onto otvdmw.exe. Install to a plain folder such as C:\\Games\\HollywoodHigh rather than Program Files.",
+              "In the otvdm folder, right-click otvdmw.exe → Properties → Compatibility. Tick Reduced color mode and choose 8-bit (256) color. Do the same for otvdm.exe.",
+              "Drag HH16.exe from the install folder onto otvdmw.exe to start the game."
             ]
           },
           {
-            "heading": "If that fails: a Windows 98 virtual machine",
-            "note": "About an hour to set up, but the most dependable.",
+            "heading": "For correct colors: a Windows 98 virtual machine",
+            "note": "About an hour to set up. Needs a Windows 98 install disc and product key.",
             "steps": [
-              "Install VirtualBox or 86Box and set up Windows 98 in a virtual machine.",
+              "Install 86Box (recommended: it emulates period graphics and sound cards with real 256-color drivers) or VirtualBox (Windows 98 there also needs the SoftGPU display driver for 256 colors).",
+              "Install Windows 98 SE in the virtual machine and set the display to 256 colors.",
               "Attach the Hollywood High .iso as the virtual machine's CD drive.",
               "Run SETUP.EXE inside Windows 98 and play there."
             ]
           }
         ],
-        "tip": "Seeing \"Unsupported 16-Bit Application\"? Windows tried to run a 16-bit file (such as unlock.exe or HH16.exe) without otvdm. Do the install.inf step above, or drag that file onto otvdmw.exe. If the video scenes or sound misbehave, switch to the virtual machine.",
+        "tip": "\"Unsupported 16-Bit Application\" or \"This app can't run on your PC\"? Windows ran the file without otvdm: drag it onto otvdmw.exe instead. \"Can only run with a 256-color display driver\"? Do the Reduced color mode step. Psychedelic colors after that are expected with otvdm; use the virtual machine for the real look.",
         "links": [
           {
             "label": "Hollywood High at the Internet Archive ↗",
@@ -146,9 +147,13 @@
           {
             "label": "otvdm / winevdm releases on GitHub ↗",
             "url": "https://github.com/otya128/winevdm/releases"
+          },
+          {
+            "label": "86Box ↗",
+            "url": "https://86box.net/"
           }
         ],
-        "disclaimer": "WebThen does not download or run anything. These steps come from community reports and have not been tested by WebThen."
+        "disclaimer": "WebThen does not download or run anything. The otvdm route was tested on Windows 11: the game runs with incorrect colors. The virtual machine route is from community reports and has not been tested by WebThen."
       }
     },
     {

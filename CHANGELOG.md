@@ -1,3 +1,8 @@
+# Hollywood High guide: what actually works — 2026-11-30
+
+- Rewrote the Windows 11 steps after Tom's test: drag-and-drop onto otvdmw.exe is the main route (the install.inf step didn't take on his PC), Reduced color mode (8-bit) on otvdm is needed to get past the 256-color check, and the game then runs with wrong colors. A Windows 98 virtual machine (86Box recommended) is now presented as the route for correct colors. Added an 86Box link; the pop-out allows links to archive.org, github.com and 86box.net only.
+- Tested: Tom ran the otvdm route on Windows 11 (runs, colors wrong). Locally, the pop-out opens, fits and closes in XP and 98 at 1280×720, Aqua at 1440×900 and at 390×760.
+
 # Hollywood High setup guide — 2026-11-27
 
 - The Hollywood High card now has a "How to run it" button that opens a pop-out with Windows 11 setup steps: otvdm/winevdm first (including the install.inf step that stops "Unsupported 16-Bit Application" errors, and HH16.exe as the game), then a Windows 98 virtual machine as the fallback. Links go only to the Internet Archive item and the otvdm GitHub releases; nothing is downloaded or run by WebThen.
